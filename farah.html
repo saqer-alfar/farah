@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى فرح ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Cairo', sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #260d32, #641d52, #a33b70, #35123e);
+    background-size: 400% 400%;
+    animation: backgroundMove 15s ease infinite;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(2px 2px at 70% 20%, #ffd6e7, transparent),
+      radial-gradient(2px 2px at 40% 80%, #fff, transparent),
+      radial-gradient(2px 2px at 90% 70%, #ffd6e7, transparent);
+    background-size: 180px 180px;
+    animation: starsMove 8s linear infinite;
+}
+
+@keyframes starsMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-180px); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(900px, 92%);
+    margin: auto;
+    padding: 70px 0;
+    text-align: center;
+}
+
+.top-heart {
+    font-size: 65px;
+    display: inline-block;
+    animation: heartbeat 1.4s infinite;
+    filter: drop-shadow(0 0 18px #ff9ac7);
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.22); }
+}
+
+h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(40px, 8vw, 75px);
+    color: #ffe1ef;
+    text-shadow: 0 0 20px #ff83b8, 0 0 40px #e75a9b;
+    margin: 15px 0;
+    animation: appear 2s ease;
+}
+
+.subtitle {
+    font-size: 19px;
+    color: #ffe2ee;
+    margin-bottom: 35px;
+    animation: appear 2.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 220, 240, 0.35);
+    backdrop-filter: blur(15px);
+    border-radius: 28px;
+    padding: 35px 28px;
+    box-shadow: 0 10px 50px rgba(0,0,0,.25);
+    margin: 25px auto;
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.card h2 {
+    font-family: 'Amiri', serif;
+    font-size: 34px;
+    color: #ffd6e9;
+    margin-bottom: 20px;
+}
+
+#message {
+    font-size: 18px;
+    line-height: 2.3;
+    white-space: pre-line;
+    color: #fff5fa;
+    min-height: 300px;
+}
+
+button {
+    border: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff9ac7, #e84d91);
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(255, 105, 170, .4);
+    transition: .3s;
+    margin: 12px;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 35px rgba(255, 105, 170, .7);
+}
+
+.surprise {
+    margin-top: 30px;
+}
+
+#surpriseText {
+    display: none;
+    font-size: 25px;
+    line-height: 2;
+    color: #ffe3f0;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+.footer {
+    margin-top: 55px;
+    font-family: 'Amiri', serif;
+    font-size: 27px;
+    color: #ffd6e9;
+}
+
+.floating {
+    position: fixed;
+    top: -50px;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear forwards;
+    user-select: none;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10;
+    font-size: 28px;
+    animation: burst 2s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        transform: translate(0,0) scale(.3);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.bottom-message {
+    font-size: 17px;
+    color: #ffe0ed;
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    .container { padding: 45px 0; }
+    .card { padding: 25px 18px; }
+    #message { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <div class="top-heart">❤️</div>
+
+    <h1>إلى فرح</h1>
+
+    <p class="subtitle">
+        يا أجمل صدفة وأحلى حكاية في حياتي 🥹
+    </p>
+
+    <div class="card">
+        <h2>رسالة صغيرة لقلبك ❤️</h2>
+
+        <div id="message"></div>
+    </div>
+
+    <div class="surprise">
+        <button onclick="showSurprise()">
+            اضغطي هون يا فرح 🎁❤️
+        </button>
+
+        <div id="surpriseText">
+            مفاجأة إلك يا أحلى فرح 🥹❤️
+
+            إلك حضن كبير قد الدنياااااااااا 🤗🫂
+
+            وحضن ثاني وثالث ورابع وخامس
+            وعشرة وعشرين ومليون حضن 🫂🫂🫂
+
+            الله يديمك فرحة بقلبي ❤️
+        </div>
+    </div>
+
+    <div class="footer">
+        إنتِ فرح... واسمك لحاله حكاية ❤️
+    </div>
+
+    <div class="bottom-message">
+        صُنعت بكل الحب لفرح 🤗💗
+    </div>
+
+</div>
+
+<script>
+
+const message = `يا فرح، يا أجمل تفصيلة صارت بحياتي 🥹❤️
+
+يمكن ما بعرف أوصفلك قديش وجودك بيفرق معي، بس بعرف إنك من الناس اللي مجرد وجودهم بخلي اليوم أحلى، وإنه حكيك وضحكتك وتفاصيلك الصغيرة إلها مكان كبير بقلبي.
+
+بدي إياكي تعرفي إنه إنتِ غالية علي كثير، وإنه مهما كان يومك متعب أو الدنيا مش ماشية زي ما بدك، بتمنى تلاقي عندي دايماً كلمة حلوة تريح قلبك، واهتمام يطمنك، وحنية تخليكي تحسي قديش إنتِ محبوبة ومقدّرة. ❤️
+
+يا فرح، بتمنى أكون الشخص اللي تلاقي عنده راحتك، اللي تحكيله عن يومك بكل تفاصيله، واللي يشاركك ضحكتك ويخفف عنك زعلك، واللي يذكرك دايماً إنك بتستاهلي كل الحلو بالدنيا.
+
+وإذا في إشي نفسي أوصلك إياه بدون حكي كثير، فهو حضن كبير قد الدنيا 🤗🫂❤️
+
+حضن إلك لما تتعبي 🫂
+وحضن لما تزعلي 🤗
+وحضن لما تفرحي 🥹
+وحضن بدون أي مناسبة، بس لأنك فرح ❤️🫂
+
+الله يديم ضحكتك، ويحفظ قلبك من كل زعل، ويكتبلك أيام مليانة راحة وفرح ونجاح، ويحققلك كل أمنية بتتمنيها.
+
+وأخيراً، لا تنسي إنك إنسانة غالية كثير، وإنه في حدا بتمنى يشوفك مبسوطة دائماً، وبتمنى تكون أيامك كلها حلوة زي اسمك.
+
+بحب أفرّحك يا فرح، وببعتلك أكبر حضن بالدنيااااا 🤗🫂🫂🫂❤️❤️❤️
+
+إلك كل الحب يا فرح ❤️`;
+
+let index = 0;
+
+function typeMessage() {
+    if (index < message.length) {
+        document.getElementById("message").textContent += message.charAt(index);
+        index++;
+        setTimeout(typeMessage, 45);
+    }
+}
+
+typeMessage();
+
+const decorations = ["❤️", "💗", "💕", "🌹", "🌸", "✨", "🫂", "🤗"];
+
+function createFalling() {
+    const item = document.createElement("div");
+    item.className = "floating";
+    item.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (18 + Math.random() * 22) + "px";
+    item.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 12000);
+}
+
+setInterval(createFalling, 350);
+
+function showSurprise() {
+    const surprise = document.getElementById("surpriseText");
+
+    surprise.style.display = "block";
+
+    for (let i = 0; i < 70; i++) {
+        setTimeout(() => createBurst(), i * 25);
+    }
+}
+
+function createBurst() {
+    const item = document.createElement("div");
+    item.className = "burst";
+
+    item.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+
+    item.style.left = "50%";
+    item.style.top = "50%";
+
+    item.style.setProperty("--x", (Math.random() - .5) * window.innerWidth * 1.5 + "px");
+    item.style.setProperty("--y", (Math.random() - .5) * window.innerHeight * 1.5 + "px");
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 2200);
+}
+
+document.addEventListener("click", (event) => {
+    if (event.target.tagName !== "BUTTON") {
+        const heart = document.createElement("div");
+        heart.className = "burst";
+        heart.textContent = "❤️";
+        heart.style.left = event.clientX + "px";
+        heart.style.top = event.clientY + "px";
+        heart.style.setProperty("--x", (Math.random() - .5) * 100 + "px");
+        heart.style.setProperty("--y", "-100px");
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+    }
+});
+
+</script>
+
+</body>
+</html>
